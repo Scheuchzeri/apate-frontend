@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gotcha — Apaté Security Simulation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: '72', Arial, sans-serif; background: #f5f6f7; color: #32363a; }
+
+    .hero {
+      background: #e05b2b;
+      color: white;
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+    .hero img {
+      width: 300px;
+      max-width: 90%;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.25);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.92;
+    }
+
+    .card {
+      max-width: 680px;
+      margin: 32px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      padding: 36px 40px;
+    }
+    .card + .card { margin-top: 20px; }
+
+    .card h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e05b2b;
+      margin-bottom: 14px;
+    }
+    .card p { line-height: 1.7; margin-bottom: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    ul { padding-left: 22px; }
+    ul li { margin-bottom: 8px; line-height: 1.6; }
+
+    .finothon {
+      text-align: center;
+      border: 2px solid #e05b2b;
+    }
+    .finothon h2 { margin-bottom: 8px; }
+    .finothon .pitch { font-size: 1.05rem; margin-bottom: 24px; }
+    .vote-btn {
+      display: inline-block;
+      background: #e05b2b;
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.15s;
+      margin-bottom: 28px;
+    }
+    .vote-btn:hover { background: #c44d22; }
+    #qr { display: inline-block; margin-top: 4px; }
+    .qr-label { font-size: 0.8rem; color: #6a6d70; margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      color: #6a6d70;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="assets/phishing_hook.png" alt="You got hooked">
+  <h1>Hook, line &amp; sinker.</h1>
+  <p>Congrats — you've just made our click-rate look great.</p>
+</div>
+
+<div class="card">
+  <h2>What just happened</h2>
+  <p>The email you clicked was part of <strong>Apaté</strong>, SAP Services s.r.o.'s internal
+  phishing simulation programme. The link was completely safe. The only thing recorded was
+  that you clicked — no passwords, no data, nothing sinister.</p>
+  <p>But yes. You did click.</p>
+</div>
+
+<div class="card">
+  <h2>Red flags you missed</h2>
+  <ul>
+    <li>Go back to the email and look for signs of urgency, unusual sender addresses, or vague calls-to-action. They were there.</li>
+  </ul>
+</div>
+
+<div class="card finothon">
+  <h2>Now that we have your attention&hellip;</h2>
+  <p class="pitch">
+    The team that built the very trap you just walked into is competing in the
+    <strong>SAP Fin-o-thon</strong> with <em>Project Apaté &mdash; Agentic Phishing Awareness Training Engine</em>.
+    If you&rsquo;re going to fall for our emails, the least you can do is vote for us.
+  </p>
+  <a class="vote-btn" href="#" target="_blank" rel="noopener">
+    Vote for Project Apaté &rarr;
+  </a>
+  <div>
+    <div id="qr"></div>
+    <p class="qr-label">Or scan to vote on mobile</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>What to do with a real phishing email</h2>
+  <ul>
+    <li>Do <strong>not</strong> click links or open attachments.</li>
+    <li>Report it using the <strong>Phish Alert Button</strong> in Outlook.</li>
+    <li>If you already clicked something, contact IT Security immediately.</li>
+  </ul>
+</div>
+
+<footer>
+  This simulation was authorised by the SAP Services s.r.o. IT Security team.
+  &nbsp;|&nbsp; Questions? Contact security@sap.com
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // TODO: when backend is live, replace "#" with the real vote URL in both places below
+  const VOTE_URL = "#";
+
+  new QRCode(document.getElementById("qr"), {
+    text: VOTE_URL,
+    width: 140,
+    height: 140,
+    colorDark: "#32363a",
+    colorLight: "#ffffff",
+  });
+
+  document.querySelector(".vote-btn").href = VOTE_URL;
+
+  // TODO: when backend tracking API is live, uncomment and set TRACKING_API_BASE
+  // const id = new URLSearchParams(window.location.search).get("id");
+  // if (id) fetch(`https://<your-backend>/api/click/${id}`, { method: "POST" });
+</script>
+
+</body>
+</html>
